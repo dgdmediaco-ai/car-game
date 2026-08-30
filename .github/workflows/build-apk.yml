@@ -31,6 +31,15 @@ jobs:
         with:
           gradle-version: '8.7'
 
+            - name: Fix game code
+        run: |
+          FILE="$PROJECT_DIR/app/src/main/java/com/example/car2d/GameView.java"
+          sed -i 's/c.drawRoundRect(a.left-8,a.top+20,a.left+12,a.top+60,p);/c.drawRoundRect(a.left-8,a.top+20,a.left+12,a.top+60,8,8,p);/' "$FILE"
+          sed -i 's/c.drawRoundRect(a.right-12,a.top+20,a.right+8,a.top+60,p);/c.drawRoundRect(a.right-12,a.top+20,a.right+8,a.top+60,8,8,p);/' "$FILE"
+          sed -i 's/c.drawRoundRect(a.left-8,a.bottom-60,a.left+12,a.bottom-20,p);/c.drawRoundRect(a.left-8,a.bottom-60,a.left+12,a.bottom-20,8,8,p);/' "$FILE"
+          sed -i 's/c.drawRoundRect(a.right-12,a.bottom-60,a.right+8,a.bottom-20,p);/c.drawRoundRect(a.right-12,a.bottom-60,a.right+8,a.bottom-20,8,8,p);/' "$FILE"
+          sed -i 's/c.drawRoundRect(a.left+18,a.top+15,a.right-18,a.top+52,p);/c.drawRoundRect(a.left+18,a.top+15,a.right-18,a.top+52,12,12,p);/' "$FILE"
+
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
